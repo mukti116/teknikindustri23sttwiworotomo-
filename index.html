@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekspedisi TI'23 dalam menggapai gelar S.T - Teknik Industri STT Wiworotomo Purwokerto</title>
+    
+    <!-- Google Fonts: Playfair Display (Petualangan/Klasik) & Plus Jakarta Sans (Modern/Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: '#FAF7F2',      // Latar belakang krem terang (peta/kertas)
+                        parchment: '#F1EBE1', // Latar sekunder
+                        forest: '#1E4638',    // Hijau hutan dalam (aksen utama)
+                        pine: '#2D6A54',      // Hijau pinus
+                        compass: '#D97706',   // Emas/Oranye kompas (aksen tombol & badge)
+                        earth: '#3B342E',     // Cokelat gelap untuk teks
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tekstur halus seperti peta topografi / kertas petualangan */
+        .bg-topo {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(#d6cec2 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Garis putus-putus ala rute peta */
+        .map-dashed {
+            border-bottom: 2px dashed #D97706;
+        }
+    </style>
+</head>
+<body class="bg-topo text-earth font-sans antialiased selection:bg-compass selection:text-white">
+
+    <!-- ==========================================
+         NAVBAR (Responsif dengan Menu Mobile)
+    =========================================== -->
+    <nav class="sticky top-0 z-50 bg-sand/90 backdrop-blur-md border-b border-parchment shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center shadow-md group-hover:rotate-45 transition-transform duration-500">
+                        <i class="fa-regular fa-compass text-xl text-compass"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl text-forest block leading-none">TI'23 WIWOROTOMO</span>
+                        <span class="text-xs font-medium text-pine tracking-widest uppercase">Purwokerto</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                    <a href="#beranda" class="hover:text-compass transition-colors">Beranda</a>
+                    <a href="#tentang" class="hover:text-compass transition-colors">Jejak Kelas</a>
+                    <a href="#wali-kelas" class="hover:text-compass transition-colors">Kaprodi</a>
+                    <a href="#galeri" class="hover:text-compass transition-colors">Galeri Kegiatan</a>
+                    <a href="#anggota" class="px-5 py-2.5 rounded-full bg-forest text-white hover:bg-pine transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-users"></i> 12 Penjelajah
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-forest hover:bg-parchment focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand border-b border-parchment px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#beranda" class="block py-2 text-forest font-medium hover:text-compass">Beranda</a>
+            <a href="#tentang" class="block py-2 text-forest font-medium hover:text-compass">Jejak Kelas</a>
+            <a href="#wali-kelas" class="block py-2 text-forest font-medium hover:text-compass">Kaprodi</a>
+            <a href="#galeri" class="block py-2 text-forest font-medium hover:text-compass">Galeri Kegiatan</a>
+            <a href="#anggota" class="block py-2 text-center rounded-full bg-forest text-white font-medium">12 Penjelajah</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION (Beranda)
+    =========================================== -->
+    <section id="beranda" class="relative overflow-hidden py-16 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Teks Utama -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parchment border border-compass/30 text-forest text-xs font-bold tracking-wider uppercase mb-6">
+                        <i class="fa-solid fa-location-dot text-compass"></i>
+                        STT Wiworotomo Purwokerto
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-forest leading-tight mb-6">
+                        Ekspedisi <span class="text-compass italic">Teknik Industri</span> Angkatan 2023
+                    </h1>
+                    <p class="text-base sm:text-lg text-earth/80 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Menjelajahi efisiensi, merancang sistem masa depan, dan melangkah bersama sebagai 12 penjelajah tangguh di bawah langit Purwokerto. Setiap tantangan adalah peta baru untuk ditaklukkan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#anggota" class="px-8 py-3.5 rounded-full bg-forest text-white font-semibold hover:bg-pine transition-all shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-map-location-dot"></i> Lihat Anggota Kelas
+                        </a>
+                        <a href="#galeri" class="px-8 py-3.5 rounded-full bg-white text-forest border-2 border-forest/20 font-semibold hover:border-compass hover:text-compass transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-camera-retro"></i> Galeri Kegiatan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual / Ilustrasi Kartu Ekspedisi -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white p-0 rounded-xl shadow-xl border border-parchment rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <!-- PANDUAN GAMBAR HERO: Ganti URL pada src="" di bawah ini dengan foto bersama kelas kalian -->
+                        <img height=302.4 width=378 src="fotobersama.jpg" 
+                             alt="Foto Bersama Teknik Industri 2023" 
+                             class="w-full h-72 sm:h-80 object-cover rounded-2xl">
+                        <div class="mt-4 flex items-center justify-between px-2">
+                            <div>
+                                <p class="font-display font-bold text-forest text-lg">Basecamp TI'23</p>
+                                <p class="text-xs text-earth/60">Jalan Semingkir, Rejasari, Kec. Purwokerto Bar., Kabupaten Banyumas, Jawa Tengah 53134</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-compass/10 text-compass text-xs font-bold">
+                                EST. 2023
+                            </span>
+                        </div>
+                    </div>
+                  < class="lg:col-span-5">
+                    <div class="relative bg-white p-0 rounded-xl shadow-xl border border-parchment rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <!-- PANDUAN GAMBAR HERO: Ganti URL pada src="" di bawah ini dengan foto bersama kelas kalian -->
+                        <img height=403.2 width=302.4 src="fotobersama2.jpg" 
+                             alt="Foto Bersama Teknik Industri 2023" 
+                             class="w-full h-72 sm:h-80 object-cover rounded-2xl">
+                        <div class="mt-4 flex items-center justify-between px-2">
+                            <div>
+                                <p class="font-display font-bold text-forest text-lg">Basecamp TI'23</p>
+                                <p class="text-xs text-earth/60">Jalan Semingkir, Rejasari, Kec. Purwokerto Bar., Kabupaten Banyumas, Jawa Tengah 53134</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-compass/10 text-compass text-xs font-bold">
+                                EST. 2023
+                            </span>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STATISTIK / JEJAK KELAS
+    =========================================== -->
+    <section id="tentang" class="py-12 bg-forest text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <i class="fa-solid fa-users text-3xl text-compass mb-3"></i>
+                    <p class="font-display text-3xl font-bold">12</p>
+                    <p class="text-sm text-white/80 mt-1">Anggota Penjelajah</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-calendar-check text-3xl text-compass mb-3"></i>
+                    <p class="font-display text-3xl font-bold">2023</p>
+                    <p class="text-sm text-white/80 mt-1">Tahun Angkatan</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-gears text-3xl text-compass mb-3"></i>
+                    <p class="font-display text-3xl font-bold">TI</p>
+                    <p class="text-sm text-white/80 mt-1">Teknik Industri</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-mountain-sun text-3xl text-compass mb-3"></i>
+                    <p class="font-display text-3xl font-bold">100%</p>
+                    <p class="text-sm text-white/80 mt-1">Semangat Eksplorasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         Kaprodi SECTION
+    =========================================== -->
+    <section id="wali-kelas" class="py-20 bg-parchment/60 border-b border-parchment">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-compass font-bold text-xs tracking-widest uppercase">Pemandu Ekspedisi</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">Kaprodi Kami</h2>
+                <div class="w-24 mx-auto mt-4 map-dashed"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-lg border border-parchment overflow-hidden flex flex-col md:flex-row items-center">
+                <div class="md:w-2/5 w-full">
+                    <!-- 
+                    ====================================================================
+                    PANDUAN MENEMPATKAN GAMBAR Kaprodi:
+                    1. Simpan file foto di satu folder bernama "img".
+                    2. Ganti isi atribut src="..." di bawah ini.
+                       Contoh: src="img/wali-kelas.jpg"
+                    ====================================================================
+                    -->
+                    <img height= 302 width=302 src="kaprodi.jpg" 
+                         alt="Muhamad Soleh, S.T., M.T." 
+                         class="w-full h-80 md:h-full object-cover">
+                </div>
+                <div class="md:w-3/5 p-8 sm:p-10 text-center md:text-left">
+                    <span class="inline-block px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-compass mr-1 text-compass"></i> Kepala Program Studi Teknik Industri periode 2023-2027
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-forest mb-2">
+                        Muhamad Soleh, S.T., M.T.
+                    </h3>
+                    <p class="text-earth/80 leading-relaxed mb-6">
+                        "Menjadi seorang insinyur Teknik Industri adalah tentang bagaimana melihat sistem secara utuh, berani bereksplorasi mencari solusi yang lebih baik, dan selalu menjaga integritas di setiap langkah perjalanan."
+                    </p>
+                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                        <span class="px-4 py-1.5 rounded-lg bg-sand border border-parchment text-xs font-semibold text-forest">
+                            <i class="fa-solid fa-graduation-cap text-compass mr-1"></i> Kepala Program Studi
+                        </span>
+                        <span class="px-4 py-1.5 rounded-lg bg-sand border border-parchment text-xs font-semibold text-forest">
+                            <i class="fa-solid fa-award text-compass mr-1"></i> Teknik Industri
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         GALERI KEGIATAN
+    =========================================== -->
+    <section id="galeri" class="py-20 border-b border-parchment">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-compass font-bold text-xs tracking-widest uppercase">Catatan Perjalanan</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">Galeri Kegiatan Kami</h2>
+                <div class="w-24 mx-auto mt-4 map-dashed mb-4"></div>
+                <p class="text-earth/75 text-sm sm:text-base">
+                    Kumpulan momen seru saat praktikum, kunjungan industri, diskusi kelas, hingga petualangan bersama di luar kampus.
+                </p>
+            </div>
+
+            <!-- 
+            ========================================================================
+            PANDUAN MENEMPATKAN FOTO GALERI KEGIATAN:
+            1. Simpan foto kegiatan di dalam folder "img" (satu folder dengan index.html).
+            2. Ganti link src="https://images.unsplash.com/..." di bawah ini
+               menjadi nama file foto kalian, contoh: src="img/kegiatan1.jpg"
+            3. Ubah judul, tanggal, dan deskripsi singkat pada setiap kartu.
+            ========================================================================
+            -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- KEGIATAN 1 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 1 -->
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
+                             alt="Praktikum Laboratorium" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-calendar mr-1 text-compass"></i> Praktikum
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Praktikum Teknik Industri</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Belajar langsung mengenai perancangan sistem kerja, ergonomi, dan pengukuran waktu di laboratorium kampus.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KEGIATAN 2 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 2 -->
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" 
+                             alt="Diskusi Kelompok" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-comments mr-1 text-compass"></i> Diskusi
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Diskusi & Tugas Besar</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Sesi brainstorming bersama untuk menyelesaikan studi kasus dan proyek kelompok dengan kompak.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KEGIATAN 3 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 3 -->
+                        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80" 
+                             alt="Makrab & Healing" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-campground mr-1 text-compass"></i> Ekspedisi
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Makrab & Eksplorasi Alam</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Melepas penat dari rutinitas kuliah dengan mempererat solidaritas 12 penjelajah di alam terbuka Purwokerto.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KEGIATAN 4 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 4 -->
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
+                             alt="Kunjungan Industri" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-industry mr-1 text-compass"></i> Kunjungan
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Kunjungan Industri</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Melihat secara langsung penerapan proses manufaktur dan manajemen produksi di dunia industri nyata.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KEGIATAN 5 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 5 -->
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" 
+                             alt="Seminar & Workshop" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-chalkboard-user mr-1 text-compass"></i> Seminar
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Seminar & Workshop</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Menambah wawasan dan keterampilan baru bersama para praktisi dan dosen STT Wiworotomo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KEGIATAN 6 -->
+                <div class="bg-white p-3 rounded-2xl shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-56 overflow-hidden rounded-xl bg-parchment">
+                        <!-- GANTI src="..." DENGAN FOTO KEGIATAN 6 -->
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" 
+                             alt="Kebersamaan Kelas" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute bottom-3 left-3 bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-heart mr-1 text-compass"></i> Kebersamaan
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-display font-bold text-lg text-forest">Buka Bersama & Hangout</h3>
+                        <p class="text-xs text-earth/70 mt-1 leading-relaxed">
+                            Momen santai di luar jam kuliah yang mempererat rasa kekeluargaan Teknik Industri angkatan 2023.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ANGGOTA KELAS (12 ANAK)
+    =========================================== -->
+    <section id="anggota" class="py-20 bg-parchment/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-compass font-bold text-xs tracking-widest uppercase">Tim Ekspedisi</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-2">12 Penjelajah TI'23</h2>
+                <div class="w-24 mx-auto mt-4 map-dashed mb-4"></div>
+                <p class="text-earth/75 text-sm sm:text-base">
+                    Kenali 12 wajah hebat di balik semangat Teknik Industri angkatan 2023 STT Wiworotomo Purwokerto.
+                </p>
+            </div>
+
+            <!-- Grid Responsif: 1 kolom (HP kecil), 2 kolom (HP/Tablet), 3 kolom (Laptop), 4 kolom (Desktop besar) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                <!-- 
+                ========================================================================
+                PANDUAN LENGKAP MENEMPATKAN GAMBAR UNTUK KE-12 ANGGOTA KELAS:
+                ------------------------------------------------------------------------
+                Cara Paling Mudah (Folder Lokal):
+                1. Buat folder baru bernama "img" di tempat yang sama dengan file index.html ini.
+                2. Masukkan ke-12 foto anggota ke dalam folder "img" tersebut.
+                3. Beri nama yang mudah diingat, misalnya: anggota1.jpg, anggota2.jpg, ... anggota12.jpg
+                4. Pada setiap kartu di bawah, cari bagian: src="https://ui-avatars.com/..."
+                5. Ganti teks di dalam tanda kutip src="..." menjadi: src="img/anggota1.jpg"
+                   (Pastikan format file sesuai: .jpg, .jpeg, atau .png)
+                6. Ubah juga teks "Nama Anggota", "NIM", dan "Peran/Hobi" sesuai data asli kelas.
+                ========================================================================
+                -->
+
+                <!-- ANGGOTA 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+1&background=2D6A54&color=fff&size=400" alt="Foto Anggota 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#01</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 1</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Ketua Kelas / Navigator</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001001</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+2&background=D97706&color=fff&size=400" alt="Foto Anggota 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#02</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 2</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Wakil Ketua / Co-Pilot</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001002</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+3&background=1E4638&color=fff&size=400" alt="Foto Anggota 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#03</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 3</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Sekretaris / Juru Catat</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001003</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+4&background=8B5E3C&color=fff&size=400" alt="Foto Anggota 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#04</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 4</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Bendahara / Logistik</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001004</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+5&background=2D6A54&color=fff&size=400" alt="Foto Anggota 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#05</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 5</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001005</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+6&background=D97706&color=fff&size=400" alt="Foto Anggota 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#06</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 6</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001006</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 7 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+7&background=1E4638&color=fff&size=400" alt="Foto Anggota 7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#07</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 7</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001007</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 8 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+8&background=8B5E3C&color=fff&size=400" alt="Foto Anggota 8" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#08</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 8</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001008</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 9 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+9&background=2D6A54&color=fff&size=400" alt="Foto Anggota 9" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#09</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 9</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001009</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 10 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+10&background=D97706&color=fff&size=400" alt="Foto Anggota 10" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#10</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 10</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001010</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 11 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+11&background=1E4638&color=fff&size=400" alt="Foto Anggota 11" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#11</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 11</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001011</p>
+                    </div>
+                </div>
+
+                <!-- ANGGOTA 12 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-parchment hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-parchment">
+                        <img src="https://ui-avatars.com/api/?name=Anggota+12&background=8B5E3C&color=fff&size=400" alt="Foto Anggota 12" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">#12</span>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-display font-bold text-xl text-forest">Nama Anggota 12</h3>
+                        <p class="text-xs font-semibold text-compass uppercase tracking-wider mt-1">Explorer</p>
+                        <p class="text-xs text-earth/60 mt-2">NIM: 230001012</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-forest text-white py-12 border-t-4 border-compass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="w-12 h-12 rounded-full bg-white/10 text-compass flex items-center justify-center mx-auto mb-4">
+                <i class="fa-regular fa-compass text-2xl"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-1">Teknik Industri Angkatan 2023</h3>
+            <p class="text-white/75 text-sm mb-6">STT Wiworotomo Purwokerto • Jawa Tengah</p>
+            
+            <div class="flex justify-center gap-6 mb-8 text-white/80">
+                <a href="#" class="hover:text-compass transition-colors" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="hover:text-compass transition-colors" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
+                <a href="#" class="hover:text-compass transition-colors" aria-label="Email">
+                    <i class="fa-regular fa-envelope text-xl"></i>
+                </a>
+            </div>
+            
+            <p class="text-xs text-white/50">
+                &copy; 2026 Kelas Teknik Industri 2023 - STT Wiworotomo Purwokerto. Dibuat dengan semangat eksplorasi.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script untuk Menu Mobile -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Tutup menu otomatis saat link diklik di HP
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
